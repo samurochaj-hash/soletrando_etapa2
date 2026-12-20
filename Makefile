@@ -1,14 +1,13 @@
-# Modelo de Makefile. Ajuste conforme a instalação do Psy-Q/libPS.
+# Modelo de Makefile Psy-Q/libPS; adapte ao SDK instalado.
 PSXSDK ?= /opt/psyq
 CC = $(PSXSDK)/bin/ccpsx
 CFLAGS = -O2 -I$(PSXSDK)/include
 LDFLAGS = -L$(PSXSDK)/lib
-OBJS = src/main.o src/scene.o src/input.o
 
-all: SOLETRANDO.EXE
+all: SOLETRANDO15.EXE
 
-SOLETRANDO.EXE: $(OBJS)
-	$(CC) $(CFLAGS) -o $@ $(OBJS) $(LDFLAGS) -lgpu -letc -lapi
+SOLETRANDO15.EXE: src/main.c
+	$(CC) $(CFLAGS) -o $@ src/main.c $(LDFLAGS) -lgpu -letc -lapi
 
 clean:
-	rm -f $(OBJS) SOLETRANDO.EXE
+	rm -f SOLETRANDO15.EXE
