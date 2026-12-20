@@ -1,27 +1,24 @@
-SOLETRANDO 3D - ETAPA 12
+SOLETRANDO 3D - ETAPA 13
+Personagens estilizados e animação simples para o alvo PlayStation 1.
 
-Objetivo: primeira camada gráfica de palco para o alvo PlayStation 1.
+Conteúdo:
+- characters.c / characters.h: apresentador central e dois participantes,
+  desenhados com polígonos planos compatíveis com a abordagem GPU da etapa 12.
+- main.c: exemplo de integração; não substitui o loop gráfico completo.
 
-Arquivos:
-- main.c: protótipo de soletração recebido da etapa 11.
-- stage3d.c / stage3d.h: geometria de palco formada por quadriláteros GPU
-  com cores interpoladas (parede, laterais, piso, painel e púlpito).
+Integração sugerida:
+1. Copie characters.c e characters.h para o projeto PSn00bSDK/Psy-Q.
+2. Inclua characters.c na compilação.
+3. No início do jogo, chame Characters_Init().
+4. A cada quadro, chame Characters_Update().
+5. Depois de desenhar o palco, chame Characters_Draw(ot) antes de DrawOTag().
+6. Ajuste as coordenadas e a ordem de desenho conforme o ordering table usado.
 
-Integração:
-1. Configure o projeto com PSn00bSDK/Psy-Q compatível.
-2. Inclua stage3d.c na lista de compilação e stage3d.h no módulo principal.
-3. Crie e limpe um ordering table por quadro; chame Stage3D_Draw(NULL, ot)
-   antes de DrawOTag(ot + OT_LEN - 1), usando o ordering table e o ambiente
-   de desenho do projeto.
-4. Ajuste a ordem de profundidade dos polígonos e as coordenadas à resolução
-   escolhida (o layout de referência é 320x240).
-
-IMPORTANTE:
-Este pacote é código-fonte experimental. Não foi compilado nem executado em
-hardware/emulador nesta etapa. A assinatura e os tipos das primitivas podem
-exigir pequenos ajustes conforme a versão do SDK. O palco usa polígonos 2D
-com perspectiva simulada; ainda não é um cenário 3D completo com câmera GTE,
-modelos animados ou transformação de vértices.
-
-Ainda pendente: integrar o desenho ao main.c, personagens, animações, áudio,
-FMV, licenças das vozes/marcas, testes de build e geração BIN/CUE.
+Limitações honestas:
+- São personagens 2D compostos por polígonos, não modelos 3D articulados.
+- A animação é simples (balanço e braço levantado), sem captura de voz.
+- main.c é somente um exemplo de integração e não um jogo completo.
+- Não compilado nem testado em hardware/emulador nesta etapa; a API de alocação
+  de primitivas pode precisar de adaptação à versão do SDK.
+- Nenhum áudio, FMV, voz de pessoa real ou marca registrada foi incluído.
+- Não há BIN/CUE executável neste pacote.
