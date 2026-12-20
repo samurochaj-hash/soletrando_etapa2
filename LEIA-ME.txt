@@ -1,6 +1,6 @@
-Soletrando 3D - Etapa 4
-Abra index.html em um navegador moderno. Funciona offline.
-Selecione participante, escreva a resposta ou use o teclado virtual.
-Sons sintetizados simples; podem exigir interação para ativar áudio.
-Cenário em perspectiva poligonal desenhado em Canvas, não motor PS1.
-Não é uma ROM nem BIN/CUE de PlayStation 1. Sem vozes, músicas ou vinhetas de terceiros.
+Etapa 9 - esqueleto nativo PS1 (codigo-fonte experimental)
+Requer PSn00bSDK e toolchain MIPS para PlayStation.
+main.c inicia leitura de controle e texto, com selecao visual e troca de palavra por R1.
+Nao foi compilado nem testado em emulador. A selecao ainda nao executa o quiz.
+Nao inclui renderizacao 3D, audio, FMV, vozes ou imagem BIN/CUE.
+A integracao com o jogo de navegador e a configuracao de compilacao ainda sao necessarias.
