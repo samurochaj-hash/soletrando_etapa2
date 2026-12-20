@@ -1,6 +1,27 @@
-Etapa 9 - esqueleto nativo PS1 (codigo-fonte experimental)
-Requer PSn00bSDK e toolchain MIPS para PlayStation.
-main.c inicia leitura de controle e texto, com selecao visual e troca de palavra por R1.
-Nao foi compilado nem testado em emulador. A selecao ainda nao executa o quiz.
-Nao inclui renderizacao 3D, audio, FMV, vozes ou imagem BIN/CUE.
-A integracao com o jogo de navegador e a configuracao de compilacao ainda sao necessarias.
+SOLETRANDO 3D - ETAPA 12
+
+Objetivo: primeira camada gráfica de palco para o alvo PlayStation 1.
+
+Arquivos:
+- main.c: protótipo de soletração recebido da etapa 11.
+- stage3d.c / stage3d.h: geometria de palco formada por quadriláteros GPU
+  com cores interpoladas (parede, laterais, piso, painel e púlpito).
+
+Integração:
+1. Configure o projeto com PSn00bSDK/Psy-Q compatível.
+2. Inclua stage3d.c na lista de compilação e stage3d.h no módulo principal.
+3. Crie e limpe um ordering table por quadro; chame Stage3D_Draw(NULL, ot)
+   antes de DrawOTag(ot + OT_LEN - 1), usando o ordering table e o ambiente
+   de desenho do projeto.
+4. Ajuste a ordem de profundidade dos polígonos e as coordenadas à resolução
+   escolhida (o layout de referência é 320x240).
+
+IMPORTANTE:
+Este pacote é código-fonte experimental. Não foi compilado nem executado em
+hardware/emulador nesta etapa. A assinatura e os tipos das primitivas podem
+exigir pequenos ajustes conforme a versão do SDK. O palco usa polígonos 2D
+com perspectiva simulada; ainda não é um cenário 3D completo com câmera GTE,
+modelos animados ou transformação de vértices.
+
+Ainda pendente: integrar o desenho ao main.c, personagens, animações, áudio,
+FMV, licenças das vozes/marcas, testes de build e geração BIN/CUE.
