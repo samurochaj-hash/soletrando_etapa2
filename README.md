@@ -1,17 +1,28 @@
-# Soletrando 3D — Etapa 15
-## Tela de soletração e teclado virtual (código-fonte experimental para PS1)
+# SOLETRANDO 3D — ETAPA 16
+## Banco de palavras e regras ortográficas
 
-Esta etapa acrescenta uma interface de soletração ao protótipo nativo em C.
+Esta etapa adiciona um módulo independente de conteúdo educativo em C para ser integrado à interface do projeto PS1.
 
-### O que contém
-- Tela de pergunta com palavra-alvo apresentada como pista.
-- Teclado gráfico com letras, acentos e hífen.
-- Navegação por direcional; X seleciona; O apaga; Start confirma.
-- Indicador de progresso e pontuação.
-- Uma rodada demonstrativa com a resposta `micro-ondas`.
+### Incluído
+- 20 palavras e expressões de demonstração.
+- Forma atual, forma anterior quando aplicável, categoria e explicação curta.
+- Funções para contar itens, obter uma palavra e conferir uma resposta.
+- Níveis de dificuldade indicativos.
 
-### Compilação
-O `Makefile` é um modelo para um ambiente Psy-Q/libPS compatível. Configure `PSXSDK`, confira os nomes das bibliotecas e adapte as opções à sua instalação. O pacote não inclui SDK, BIOS, emulador nem ferramentas proprietárias.
+### Exemplos do banco
+- ideia (antes: idéia)
+- heroico (antes: heróico)
+- voo (antes: vôo)
+- enjoo (antes: enjôo)
+- paraquedas (antes: pára-quedas)
+- micro-ondas (o hífen permanece)
+- autoescola (sem hífen)
+- antissocial (sem hífen; dobra-se o s)
+- anti-inflamatório (hífen mantido)
+- pôde (acento diferencial mantido para distinguir de pode)
 
-### Limites
-Este é código-fonte experimental, não um executável testado. Ainda é necessário compilar, corrigir eventuais diferenças entre versões do SDK e testar no emulador/hardware. Não gera BIN/CUE por si só. As palavras e regras precisam de revisão editorial antes de uma versão educativa final.
+### Integração
+Inclua `src/word_bank.c` no projeto e use `word_bank.h`. A função `WordBank_CheckAnswer` compara a resposta com a grafia cadastrada, ignorando diferenças entre maiúsculas e minúsculas apenas para letras ASCII. Acentos devem ser digitados corretamente. Para o PS1, será necessário escolher uma codificação e uma fonte que exibam os caracteres acentuados corretamente.
+
+### Limites e validação
+O banco é uma amostra inicial, não uma cobertura completa do Acordo Ortográfico. As explicações são resumos didáticos e devem passar por revisão pedagógica antes de uma publicação. Este pacote contém código-fonte, não um executável compilado. Não inclui SDK, BIOS, emulador, áudio, FMV ou imagem BIN/CUE.

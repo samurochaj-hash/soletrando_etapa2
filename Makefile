@@ -1,13 +1,11 @@
-# Modelo de Makefile Psy-Q/libPS; adapte ao SDK instalado.
+# Acrescente word_bank.c aos objetos do projeto PS1.
+# Exemplo genérico; ajuste ao SDK/compilador instalado.
 PSXSDK ?= /opt/psyq
 CC = $(PSXSDK)/bin/ccpsx
-CFLAGS = -O2 -I$(PSXSDK)/include
-LDFLAGS = -L$(PSXSDK)/lib
+CFLAGS = -O2 -I$(PSXSDK)/include -Isrc
 
-all: SOLETRANDO15.EXE
-
-SOLETRANDO15.EXE: src/main.c
-	$(CC) $(CFLAGS) -o $@ src/main.c $(LDFLAGS) -lgpu -letc -lapi
+all:
+	$(CC) $(CFLAGS) -c src/word_bank.c -o word_bank.o
 
 clean:
-	rm -f SOLETRANDO15.EXE
+	rm -f word_bank.o
