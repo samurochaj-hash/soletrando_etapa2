@@ -1,12 +1,6 @@
-SOLETRANDO 3D — ETAPA 2
-
-Conteudo: nucleo de perguntas em C portatil e teste automatizado.
-16 palavras com dicas e explicacoes. As respostas sao comparadas exatamente em UTF-8, inclusive acentos e hifens. O futuro teclado do console deve produzir UTF-8 (ou converter antes da comparacao).
-
-Teste em computador com GCC:
-gcc -std=c99 -Wall -Wextra quiz.c teste.c -o teste
-./teste
-
-Este pacote NAO e uma imagem BIN/CUE nem um jogo PS1 executavel. Nao inclui renderizador, controle, som ou FMV. Proxima etapa: integrar o nucleo a um projeto com SDK de homebrew de PS1, implementar menu e entrada pelo controle, e testar em emulador. Depois implementar palco 3D e audio.
-
-Audio e video: reservar recursos originais ou devidamente licenciados; nenhum video, musica ou voz de terceiros foi incorporado. Links fornecidos pelo usuario nao foram baixados ou verificados.
+Soletrando 3D - Etapa 4
+Abra index.html em um navegador moderno. Funciona offline.
+Selecione participante, escreva a resposta ou use o teclado virtual.
+Sons sintetizados simples; podem exigir interação para ativar áudio.
+Cenário em perspectiva poligonal desenhado em Canvas, não motor PS1.
+Não é uma ROM nem BIN/CUE de PlayStation 1. Sem vozes, músicas ou vinhetas de terceiros.
