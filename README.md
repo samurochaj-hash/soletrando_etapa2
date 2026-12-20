@@ -1,28 +1,28 @@
-# SOLETRANDO 3D — ETAPA 16
-## Banco de palavras e regras ortográficas
+# SOLETRANDO 3D — ETAPA 17
+## Integração do banco com o fluxo de perguntas
 
-Esta etapa adiciona um módulo independente de conteúdo educativo em C para ser integrado à interface do projeto PS1.
+### O que foi acrescentado
+- Módulo `game_round.c/.h` que escolhe palavras por dificuldade.
+- Controle de rodada, pontuação e sequência de acertos.
+- Feedback de resposta correta/incorreta.
+- Acesso à explicação da regra após responder.
+- Seleção pseudoaleatória sem repetir uma palavra até esgotar o nível.
+- Teste de lógica portátil para computador.
 
-### Incluído
-- 20 palavras e expressões de demonstração.
-- Forma atual, forma anterior quando aplicável, categoria e explicação curta.
-- Funções para contar itens, obter uma palavra e conferir uma resposta.
-- Níveis de dificuldade indicativos.
+### Como integrar no projeto PS1
+Adicione `src/word_bank.c` (da etapa 16) e `src/game_round.c` à compilação. Inclua `game_round.h` no código da interface. A interface gráfica deve:
+1. Chamar `Round_Start(&state, nivel, seed)`.
+2. Mostrar `Round_Current(&state)->hint`.
+3. Enviar a resposta para `Round_Submit(&state, resposta)`.
+4. Mostrar `Round_Feedback(&state)` e `Round_Explanation(&state)` após a resposta.
+5. Chamar `Round_Next(&state)` para a próxima pergunta.
 
-### Exemplos do banco
-- ideia (antes: idéia)
-- heroico (antes: heróico)
-- voo (antes: vôo)
-- enjoo (antes: enjôo)
-- paraquedas (antes: pára-quedas)
-- micro-ondas (o hífen permanece)
-- autoescola (sem hífen)
-- antissocial (sem hífen; dobra-se o s)
-- anti-inflamatório (hífen mantido)
-- pôde (acento diferencial mantido para distinguir de pode)
+### Teste local
+Em computador com GCC:
+`gcc -Isrc src/word_bank.c src/game_round.c tests/test_round.c -o test_round`
+`./test_round`
 
-### Integração
-Inclua `src/word_bank.c` no projeto e use `word_bank.h`. A função `WordBank_CheckAnswer` compara a resposta com a grafia cadastrada, ignorando diferenças entre maiúsculas e minúsculas apenas para letras ASCII. Acentos devem ser digitados corretamente. Para o PS1, será necessário escolher uma codificação e uma fonte que exibam os caracteres acentuados corretamente.
+O teste local valida a lógica C portátil, não a execução no PlayStation 1.
 
-### Limites e validação
-O banco é uma amostra inicial, não uma cobertura completa do Acordo Ortográfico. As explicações são resumos didáticos e devem passar por revisão pedagógica antes de uma publicação. Este pacote contém código-fonte, não um executável compilado. Não inclui SDK, BIOS, emulador, áudio, FMV ou imagem BIN/CUE.
+### Limites
+O pacote é código-fonte. Não contém SDK oficial, BIOS, emulador, áudio, FMV ou BIN/CUE. A compilação nativa para PS1 ainda depende de configurar um SDK compatível e testar no emulador/hardware. O conteúdo ortográfico é uma amostra e deve passar por revisão pedagógica.
